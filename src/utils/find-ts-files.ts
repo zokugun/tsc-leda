@@ -5,7 +5,7 @@ import fse from '@zokugun/fs-extra-plus/path';
 import { toLines } from '@zokugun/text-line-utils';
 import { err, ok, stringifyError } from '@zokugun/xtry';
 
-export async function findDTSFiles(root: string, tsConfigFile: string): AsyncDResult<string[]> {
+export async function findTSFiles(root: string, tsConfigFile: string): AsyncDResult<{ dts: string[]; ts: string[] }> {
 	const result = await exec('npx', ['tsc', '-p', tsConfigFile, '--listFilesOnly'], { cwd: root });
 
 	if(result.fails) {
@@ -13,7 +13,8 @@ export async function findDTSFiles(root: string, tsConfigFile: string): AsyncDRe
 	}
 
 	const modulesPrefix = `node_modules${fse.separator}`;
-	const dtsFiles: string[] = [];
+	const dts: string[] = [];
+	const ts: string[] = [];
 
 	for(const path of toLines(result.value.stdout)) {
 		if(!path.startsWith(root)) {
@@ -27,9 +28,12 @@ export async function findDTSFiles(root: string, tsConfigFile: string): AsyncDRe
 		}
 
 		if(file.endsWith('.d.ts')) {
-			dtsFiles.push(file);
+			dts.push(file);
+		}
+		else if(file.endsWith('.ts')) {
+			ts.push(file);
 		}
 	}
 
-	return ok(dtsFiles);
+	return ok({ dts, ts });
 }

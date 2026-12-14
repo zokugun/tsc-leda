@@ -2,7 +2,6 @@ import type { AsyncDResult, DResult, YResult } from '@zokugun/xtry';
 import type { Config } from '#/types.js';
 import type { ModuleType } from '#utils/module.js';
 
-import path from 'node:path';
 import fse from '@zokugun/fs-extra-plus/async';
 import { isArray, isBoolean, isNonBlankString, isRecord, isString } from '@zokugun/is-it-type';
 import { err, ok, stringifyError, xtrySync, yerr, yresAsync } from '@zokugun/xtry';
@@ -30,7 +29,7 @@ const CONFIG_FILES: Array<{ name: string; type?: 'json' | 'yaml' }> = [
 
 export async function loadConfig(fileRoot: string): AsyncDResult<Config> { // {{{
 	for(const { name, type } of CONFIG_FILES) {
-		const filename = path.join(fileRoot, name);
+		const filename = fse.join(fileRoot, name);
 		const result = await tryReadConfigFile(filename, fileRoot, name, type);
 
 		if(result.fails || result.success) {
@@ -46,9 +45,14 @@ async function normalizeConfig(data: unknown, root: string, source: string): Asy
 		return err(`Config file ${source} must export an object.`);
 	}
 
-	const sourceDir = isNonBlankString(data.srcDir) ? data.srcDir as string : 'src';
-	const outDir = isNonBlankString(data.outDir) ? data.outDir as string : 'dist';
+	let bundle: string[] | undefined;
 	const entries: Record<string, string> = {};
+	const outDir = isNonBlankString(data.outDir) ? data.outDir as string : 'dist';
+	const sourceDir = isNonBlankString(data.srcDir) ? data.srcDir as string : 'src';
+
+	if(isArray<string>(data.bundle, isNonBlankString)) {
+		bundle = data.bundle;
+	}
 
 	if(isRecord(data.entry)) {
 		for(const [key, value] of Object.entries(data.entry)) {
@@ -82,7 +86,7 @@ async function normalizeConfig(data: unknown, root: string, source: string): Asy
 		}
 	}
 	else {
-		const file = path.join(root, 'package.json');
+		const file = fse.join(root, 'package.json');
 
 		const result = await fse.readJSON(file);
 		if(result.fails) {
@@ -129,6 +133,7 @@ async function normalizeConfig(data: unknown, root: string, source: string): Asy
 	}
 
 	return ok({
+		bundle,
 		entries,
 		formats,
 		outDir,

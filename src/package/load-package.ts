@@ -1,13 +1,12 @@
 import type { Package } from '#/types.js';
 
-import path from 'node:path';
 import fse from '@zokugun/fs-extra-plus/async';
 import { isNonEmptyRecord } from '@zokugun/is-it-type';
 import { detectEOL, detectIndent, hasFinalEOL } from '@zokugun/text-line-utils';
 import { type AsyncDResult, err, ok, parseJSON, stringifyError } from '@zokugun/xtry';
 
 export async function loadPackage(root: string): AsyncDResult<Package> {
-	const file = path.join(root, 'package.json');
+	const file = fse.join(root, 'package.json');
 
 	const result = await fse.readFile(file, 'utf8');
 	if(result.fails) {

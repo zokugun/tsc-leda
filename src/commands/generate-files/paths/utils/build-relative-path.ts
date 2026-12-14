@@ -4,7 +4,7 @@ export function buildRelativePath(file: string, srcDir: string, outDir: string, 
 	const jsFile = file.endsWith('.js');
 	const relativeFromDir = jsFile ? srcDir : outDir;
 	const maybeRelativeDir = fse.relative(relativeFromDir, fse.parentPath(file));
-	const maybeRelativePath = fse.posix.normalize(fse.posix.join(maybeRelativeDir, fse.leafName(file)));
+	const maybeRelativePath = fse.posix.normalize(fse.posix.join(maybeRelativeDir, fse.baseName(file)));
 	const relativePath = maybeRelativePath.startsWith('.') ? maybeRelativePath : `./${maybeRelativePath}`;
 
 	if(jsFile && newExtname) {

@@ -4,7 +4,7 @@ import type { Config } from '#/types.js';
 import fse from '@zokugun/fs-extra-plus/async';
 import { type AsyncDResult, err, OK, stringifyError } from '@zokugun/xtry';
 
-export async function copySoloDTS(dtsFiles: string[], newDtsExtname: string, newTsExtname: string, tsCode: string, root: string, outDir: string, config: Config): AsyncDResult {
+export async function copySoloDTS(dtsFiles: string[], newDtsExtname: string, newTsExtname: string | null, tsCode: string | null, root: string, outDir: string, config: Config): AsyncDResult {
 	for(const file of dtsFiles) {
 		const source = fse.join(root, file);
 		const destination = fse.join(root, outDir, file.slice(config.srcDir.length + 1).replace(/\.d\.ts$/, newDtsExtname));
@@ -19,11 +19,13 @@ export async function copySoloDTS(dtsFiles: string[], newDtsExtname: string, new
 			return err(stringifyError(copyResult.error));
 		}
 
-		const mjs = destination.replace(newDtsExtname, newTsExtname);
+		if(newTsExtname && tsCode) {
+			const mjs = destination.replace(newDtsExtname, newTsExtname);
 
-		const writeResult = await fse.outputFile(mjs, tsCode, 'utf8');
-		if(writeResult.fails) {
-			return err(stringifyError(writeResult.error));
+			const writeResult = await fse.outputFile(mjs, tsCode, 'utf8');
+			if(writeResult.fails) {
+				return err(stringifyError(writeResult.error));
+			}
 		}
 	}
 

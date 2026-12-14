@@ -1,0 +1,57 @@
+/input/.tscledarc.yml: |
+  entry:
+    .: index.ts
+  format:
+    - esm
+    - cjs
+  bundle:
+    - '@daiyam/declaration-only'
+/input/package.json: |
+  {
+    "type": "module"
+  }
+/input/src/tsconfig.json: |
+  {
+    "compilerOptions": {
+      "declaration": true,
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext",
+      "target": "ES2022"
+    },
+    "include": ["*.ts"]
+  }
+/input/src/index.ts: |
+  import { MaybeArray } from '@daiyam/declaration-only';
+
+  export function test(value: MaybeArray<string>): void {
+  }
+/input/node_modules/@daiyam/declaration-only/package.json: |
+  {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts"
+      }
+    },
+    "types": "./dist/index.d.ts"
+  }
+/input/node_modules/@daiyam/declaration-only/dist/index.d.ts: |
+  export type MaybeArray<T> = T | T[];
+
+
+/output/dist/cjs/index.cjs: |
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  exports.test = test;
+  function test(value) {
+  }
+/output/dist/cjs/index.d.cts: |
+  import { MaybeArray } from '../node_modules/@daiyam/declaration-only/dist/index.d.ts';
+  export declare function test(value: MaybeArray<string>): void;
+/output/dist/esm/index.mjs: |
+  export function test(value) {
+  }
+/output/dist/esm/index.d.mts: |
+  import { MaybeArray } from '../node_modules/@daiyam/declaration-only/dist/index.d.ts';
+  export declare function test(value: MaybeArray<string>): void;
+/output/dist/node_modules/@daiyam/declaration-only/dist/index.d.ts: |
+  export type MaybeArray<T> = T | T[];

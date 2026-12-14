@@ -4,3 +4,5 @@ export type Alias = {
 };
 
 export type Compositor = (path: string, value: string) => string;
+
+export type Format = 'cjs' | 'esm';

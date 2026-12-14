@@ -11,6 +11,18 @@
     "module": "old.mjs",
     "typesVersions": {}
   }
+/input/src/index.ts: |
+/input/src/feature.ts: |
+/input/src/tsconfig.json: |
+  {
+    "compilerOptions": {
+      "declaration": true,
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext",
+      "target": "ES2022"
+    },
+    "include": ["*.ts"]
+  }
 
 
 

@@ -1,5 +1,6 @@
 import type { AsyncDResult } from '@zokugun/xtry';
 import type { ModifiedFile } from './restore-modified-files.js';
+import type { Format } from '../types.js';
 
 import fse from '@zokugun/fs-extra-plus/async';
 import { err, OK, stringifyError } from '@zokugun/xtry';
@@ -10,7 +11,7 @@ const COMMENT_REGEX = /^(\s*)\/\/ ?(.*)$/;
 const DIRECTIVE_REGEX = /^\s*\/\/\s+tsc-leda-(comment|toggle|uncomment)-next-(?:line|(\d+)-lines)-if-commonjs\s*$/;
 const TEST_REGEX = /\/\/\s+tsc-leda-(?:comment|toggle|uncomment)-next-(?:line|\d+-lines)-if-commonjs/;
 
-export async function replaceDirectives(fileNames: string[], format: 'CJS' | 'ESM', modifiedFiles: ModifiedFile[], root: string): AsyncDResult {
+export async function replaceDirectives(fileNames: string[], format: Format, modifiedFiles: ModifiedFile[], root: string): AsyncDResult {
 	for(const fileName of fileNames) {
 		if(/\.d\.tsx?$/.test(fileName) || !/\.tsx?$/.test(fileName)) {
 			continue;
@@ -62,10 +63,10 @@ export async function replaceDirectives(fileNames: string[], format: 'CJS' | 'ES
 // 	return `${match[1]}// ${match[2]}`;
 // } // }}}
 
-function replace(content: string, format: 'CJS' | 'ESM'): string { // {{{
+function replace(content: string, format: Format): string { // {{{
 	const lines = content.split(/(\r?\n)/);
 
-	if(format === 'CJS') {
+	if(format === 'cjs') {
 		for(let index = 0; index < lines.length; index += 2) {
 			const match = DIRECTIVE_REGEX.exec(lines[index]);
 			if(!match) {

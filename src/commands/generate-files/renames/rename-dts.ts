@@ -1,6 +1,5 @@
 import type { Compositor } from '../types.js';
 
-import path from 'node:path';
 import fse from '@zokugun/fs-extra-plus/async';
 import { type AsyncDResult, err, OK, stringifyError } from '@zokugun/xtry';
 
@@ -17,7 +16,7 @@ export async function renameDTS(dirPath: string, newExtname: string, replace: Co
 	}
 
 	for(const file of files.value) {
-		const inputFile = path.join(dirPath, file);
+		const inputFile = fse.join(dirPath, file);
 		const outputFile = inputFile.replace(/\.d\.ts$/, newExtname);
 
 		const content = await fse.readFile(inputFile, 'utf8');
@@ -27,7 +26,10 @@ export async function renameDTS(dirPath: string, newExtname: string, replace: Co
 
 		const patchedContent = replace(file, content.value);
 
-		await fse.writeFile(outputFile, patchedContent, 'utf8');
+		const writeResult = await fse.writeFile(outputFile, patchedContent, 'utf8');
+		if(writeResult.fails) {
+			return err(stringifyError(writeResult.error));
+		}
 
 		if(outputFile !== inputFile) {
 			const result = await fse.unlink(inputFile);

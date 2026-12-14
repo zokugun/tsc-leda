@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
+[Unreleased]
+------------
+
+### Added
+
+- add `bundle` option to copy the listed packages into the output directoy (only basic support for declaration-only lib)
+
 [v0.9.5] | 2026-11-12
 ---------------------
 
