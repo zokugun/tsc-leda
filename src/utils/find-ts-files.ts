@@ -17,11 +17,13 @@ export async function findTSFiles(root: string, tsConfigFile: string): AsyncDRes
 	const ts: string[] = [];
 
 	for(const path of toLines(result.value.stdout)) {
-		if(!path.startsWith(root)) {
+		const normalizedPath = fse.normalize(path);
+
+		if(!normalizedPath.startsWith(root)) {
 			continue;
 		}
 
-		const file = path.slice(Math.max(0, root.length + 1));
+		const file = normalizedPath.slice(Math.max(0, root.length + 1));
 
 		if(file.startsWith(modulesPrefix)) {
 			continue;
