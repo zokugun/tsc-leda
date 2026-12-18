@@ -5,8 +5,8 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
-[Unreleased]
-------------
+[v0.10.1] | 2026-12-18
+----------------------
 
 ### Changed
 
@@ -262,7 +262,8 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 
 [keepachangelog]: https://keepachangelog.com/en/2.0.0/
 [semver]: https://semver.org/spec/v2.0.0.html
-[unreleased]: https://github.com/zokugun/tsc-leda/compare/v0.10.0...HEAD
+[unreleased]: https://github.com/zokugun/tsc-leda/compare/v0.10.1...HEAD
+[v0.10.1]: https://github.com/zokugun/tsc-leda/releases/tag/v0.10.1
 [v0.10.0]: https://github.com/zokugun/tsc-leda/releases/tag/v0.10.0
 [v0.9.5]: https://github.com/zokugun/tsc-leda/releases/tag/v0.9.5
 [v0.9.4]: https://github.com/zokugun/tsc-leda/releases/tag/v0.9.4
