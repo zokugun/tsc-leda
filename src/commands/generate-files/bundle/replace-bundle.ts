@@ -2,11 +2,14 @@ import type { AsyncDResult } from '@zokugun/xtry';
 import type { BundleMap } from './types.js';
 import type { Format } from '../types.js';
 
+import { asLookup } from '@zokugun/collection-utils';
 import fse from '@zokugun/fs-extra-plus/async';
 import { err, OK, stringifyError } from '@zokugun/xtry';
 
 import { asRelativePath } from './as-relative-path.js';
 import { MATCHERS } from '../utils/constants.js';
+
+const FILE_EXTS = asLookup(['.cjs', '.js', '.mjs', '.ts'])
 
 export async function replaceBundle(root: string, outDir: string, dirPath: string, format: Format, bundle: BundleMap): AsyncDResult {
 	const tsExtname = format === 'cjs' ? '.cjs' : '.mjs';
@@ -56,7 +59,11 @@ export async function replaceBundle(root: string, outDir: string, dirPath: strin
 		const sourcePath = fse.join(root, 'node_modules', name);
 		const destinationPath = fse.join(root, destination);
 
-		const copyResult = await fse.copy(sourcePath, destinationPath);
+		const copyResult = await fse.copy(sourcePath, destinationPath, {
+			filter: ({ path, stats }) => stats.isDirectory() || FILE_EXTS[fse.baseExt(path)],
+			overwrite: true,
+		});
+
 		if(copyResult.fails) {
 			return err(stringifyError(copyResult.error));
 		}

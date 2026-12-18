@@ -9,7 +9,7 @@ import ts from 'typescript';
 import { loadConfig } from '#/config/load-config.js';
 import { findTSConfigFile } from '#/utils/find-ts-config-file.js';
 import { findTSFiles } from '#/utils/find-ts-files.js';
-import { resolveBundleEntries } from './bundle/resolveBundleEntries.js';
+import { resolveBundleEntries } from './bundle/resolve-bundle-entries.js';
 import { copySoloDTS } from './dts/copy-solo-dts.js';
 import { generateCJSFiles } from './generates/generate-cjs-files.js';
 import { generateESMFiles } from './generates/generate-esm-files.js';

@@ -55,3 +55,5 @@
   export declare function test(value: MaybeArray<string>): void;
 /output/dist/node_modules/@daiyam/declaration-only/dist/index.d.ts: |
   export type MaybeArray<T> = T | T[];
+/output/dist/node_modules/@daiyam/declaration-only/package.json:
+  error: 'ENOENT: no such file or directory'
