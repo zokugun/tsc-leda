@@ -12,6 +12,14 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 
 - exclude non-essential files from bundled packages
 
+### Fixed
+
+- replace all declarations
+
+### Added
+
+- replace references
+
 [v0.10.0] | 2026-12-15
 ----------------------
 

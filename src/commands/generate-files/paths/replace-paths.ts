@@ -5,7 +5,7 @@ import fse from '@zokugun/fs-extra-plus/path';
 import { asRelativePath } from './utils/as-relative-path.js';
 import { MATCHERS } from '../utils/constants.js';
 
-export function replacePaths(outDir: string, tsConfigFile: string, aliases: Alias[], newExtname?: string): Compositor {
+export function replacePaths(outDir: string, tsConfigFile: string, aliases: Alias[], newExtname: string): Compositor {
 	const scrDir = fse.parentPath(tsConfigFile);
 
 	return (file, content) => {

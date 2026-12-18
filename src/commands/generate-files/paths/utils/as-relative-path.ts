@@ -12,6 +12,10 @@ export function asRelativePath(file: string, specifier: string, aliases: Alias[]
 	const absoluteFileOutDir = fse.join(absoluteOutDir, fse.parentPath(file));
 
 	if(specifier.startsWith('./') || specifier.startsWith('../')) {
+		if(specifier.endsWith('.d.ts')) {
+			return null;
+		}
+
 		const absolute = fse.resolve(srcDir, fse.parentPath(file), specifier);
 
 		if(isMatchingFile(absolute)) {

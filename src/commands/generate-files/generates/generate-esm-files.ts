@@ -12,6 +12,7 @@ import { err, OK, stringifyError } from '@zokugun/xtry';
 import { MODULE_2_RESOLUTION } from '#utils/module.js';
 import { replaceBundle } from '../bundle/replace-bundle.js';
 import { copySoloDTS } from '../dts/copy-solo-dts.js';
+import { replaceDTS } from '../dts/replace-dts.js';
 import { replaceMTS } from '../dts/replace-mts.js';
 import { replacePaths } from '../paths/replace-paths.js';
 import { renameDTS } from '../renames/rename-dts.js';
@@ -52,13 +53,17 @@ export async function generateESMFiles(
 		return err(stringifyError(execResult.error));
 	}
 
-	const jsResult = await renameJS(outDir, '.mjs', replacePaths(outDir, tsConfigFile, aliases, '.mjs'));
+	const jsResult = await renameJS(outDir, '.mjs', compose(replacePaths(outDir, tsConfigFile, aliases, '.mjs'), replaceDTS('.d.mts')));
 	if(jsResult.fails) {
 		return jsResult;
 	}
 
 	if(declaration) {
-		const dtsResult = await renameDTS(outDir, '.d.mts', compose(replacePaths(outDir, tsConfigFile, aliases), replaceMTS));
+		const dtsResult = await renameDTS(
+			outDir,
+			'.d.mts',
+			compose(replacePaths(outDir, tsConfigFile, aliases, '.mjs'), replaceMTS, replaceDTS('.d.mts')),
+		);
 		if(dtsResult.fails) {
 			return dtsResult;
 		}

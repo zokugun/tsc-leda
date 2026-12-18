@@ -12,6 +12,7 @@ import { MODULE_2_RESOLUTION } from '#utils/module.js';
 import { replaceBundle } from '../bundle/replace-bundle.js';
 import { copySoloDTS } from '../dts/copy-solo-dts.js';
 import { replaceCTS } from '../dts/replace-cts.js';
+import { replaceDTS } from '../dts/replace-dts.js';
 import { replacePaths } from '../paths/replace-paths.js';
 import { renameDTS } from '../renames/rename-dts.js';
 import { renameJS } from '../renames/rename-js.js';
@@ -87,13 +88,18 @@ export async function generateCJSFiles(
 		return err(stringifyError(execResult.error));
 	}
 
-	const jsResult = await renameJS(outDir, '.cjs', replacePaths(outDir, tsConfigFile, aliases, '.cjs'));
+	const jsResult = await renameJS(outDir, '.cjs', compose(replacePaths(outDir, tsConfigFile, aliases, '.cjs'), replaceDTS('.d.cts')));
 	if(jsResult.fails) {
 		return jsResult;
 	}
 
 	if(declaration) {
-		const dtsResult = await renameDTS(outDir, '.d.cts', compose(replacePaths(outDir, tsConfigFile, aliases), replaceCTS));
+		const dtsResult = await renameDTS(
+			outDir,
+			'.d.cts',
+			compose(replacePaths(outDir, tsConfigFile, aliases, '.cjs'), replaceCTS, replaceDTS('.d.cts')),
+		);
+
 		if(dtsResult.fails) {
 			return dtsResult;
 		}

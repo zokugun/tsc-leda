@@ -1,0 +1,59 @@
+/input/.tscledarc.yml: |
+  entry:
+    .: index.ts
+  format:
+    - esm
+    - cjs
+/input/package.json: |
+  {
+    "type": "module"
+  }
+/input/src/tsconfig.json: |
+  {
+    "compilerOptions": {
+      "declaration": true,
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext",
+      "target": "ES2022"
+    },
+    "include": ["*.ts"]
+  }
+/input/src/index.ts: |
+  import './types.js';
+/input/src/types.d.ts: |
+  declare module "fs" {
+    export interface StatsFsBase<T> {
+      frsize: T;
+    }
+  }
+
+
+
+
+/output/dist/cjs/index.cjs: |
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+  require("./types.cjs");
+/output/dist/cjs/index.d.cts: |
+  import './types.cjs';
+/output/dist/cjs/types.cjs: |
+  "use strict";
+  Object.defineProperty(exports, "__esModule", { value: true });
+/output/dist/cjs/types.d.cts: |
+  declare module "fs" {
+    export interface StatsFsBase<T> {
+      frsize: T;
+    }
+  }
+/output/dist/esm/index.mjs: |
+  import './types.mjs';
+/output/dist/esm/index.d.mts: |
+  import './types.mjs';
+/output/dist/esm/types.mjs: |
+  export {};
+/output/dist/esm/types.d.mts: |
+  declare module "fs" {
+    export interface StatsFsBase<T> {
+      frsize: T;
+    }
+  }
