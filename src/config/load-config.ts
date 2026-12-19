@@ -4,7 +4,7 @@ import type { ModuleType } from '#utils/module.js';
 
 import fse from '@zokugun/fs-extra-plus/async';
 import { isArray, isBoolean, isNonBlankString, isRecord, isString } from '@zokugun/is-it-type';
-import { err, ok, stringifyError, xtrySync, yerr, yresAsync } from '@zokugun/xtry';
+import { err, ok, stringifyError, toYResultAsync, xtrySync, yech } from '@zokugun/xtry';
 import YAML from 'yaml';
 
 import { MODULES } from '#utils/module.js';
@@ -166,7 +166,7 @@ async function tryReadConfigFile(filename: string, root: string, name: string, t
 
 	if(content.fails) {
 		if(content.error.code === 'ENOENT') {
-			return yerr('not-found');
+			return yech('not-found');
 		}
 
 		return err(`Failed to read ${name} from package: ${stringifyError(content.error)}`);
@@ -178,5 +178,5 @@ async function tryReadConfigFile(filename: string, root: string, name: string, t
 		return err(`Failed to parse ${name} from package: ${parsed.error}`);
 	}
 
-	return yresAsync(normalizeConfig(parsed.value, root, name));
+	return toYResultAsync(normalizeConfig(parsed.value, root, name));
 } // }}}

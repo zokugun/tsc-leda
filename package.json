@@ -55,10 +55,10 @@
 	"dependencies": {
 		"@zokugun/cli-utils": "0.4.6",
 		"@zokugun/collection-utils": "0.1.0",
-		"@zokugun/fs-extra-plus": "0.9.2",
-		"@zokugun/is-it-type": "0.8.1",
+		"@zokugun/fs-extra-plus": "0.9.3",
+		"@zokugun/is-it-type": "0.9.1",
 		"@zokugun/text-line-utils": "0.1.0",
-		"@zokugun/xtry": "0.12.2",
+		"@zokugun/xtry": "0.13.1",
 		"picomatch": "4.0.7",
 		"yaml": "2.9.1"
 	},
@@ -79,7 +79,7 @@
 		"@zokugun/eslint-config-style": "0.3.1",
 		"@zokugun/eslint-config-test": "0.2.0",
 		"@zokugun/eslint-config-ts": "0.3.2",
-		"@zokugun/tsc-leda": "0.9.5",
+		"@zokugun/tsc-leda": "0.10.1",
 		"@zokugun/vitest-toolkit": "0.4.1",
 		"@zokugun/xlint-deps": "0.3.0",
 		"eslint": "10.16.0",
@@ -96,14 +96,21 @@
 		"typescript": "*"
 	},
 	"overrides": {
+		"@cacheable/memory": "2.2.0",
+		"@cacheable/utils": "2.5.0",
 		"@typescript-eslint/typescript-estree": {
 			"minimatch": "11.0.11"
 		},
 		"eslint": {
-			"cross-spawn": "7.1.1"
+			"cross-spawn": "7.1.1",
+			"file-entry-cache": "11.1.5"
 		},
 		"eslint-plugin-import-x": {
 			"minimatch": "11.0.11"
+		},
+		"flat-cache": {
+			"cacheable": "2.5.0",
+			"hookified": "1.15.0"
 		},
 		"micromark-extension-math": {
 			"katex": "0.18.2"

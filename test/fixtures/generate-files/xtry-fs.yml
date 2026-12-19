@@ -19,10 +19,12 @@
     "include": ["*.ts"]
   }
 /input/src/index.ts: |
-  import fsa from 'node:fs/promises';
-  import { type AsyncFunction, xtryify } from '@zokugun/xtry/async';
+  import type { AsyncFunctionFilter } from '@zokugun/xtry/async';
 
-  const xtryifyFs = <Fn extends (...args: any[]) => any>(fn: AsyncFunction<Fn>) => xtryify<NodeJS.ErrnoException, Fn>(fn);
+  import fsa from 'node:fs/promises';
+  import { xtryify } from '@zokugun/xtry/async';
+
+  const xtryifyFs = <Fn extends (...args: any[]) => any>(fn: AsyncFunctionFilter<Fn>) => xtryify<NodeJS.ErrnoException, Fn>(fn);
 
   export const chown = xtryifyFs(fsa.chown);
 
