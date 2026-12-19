@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
+[Unreleased]
+------------
+
+### Maintenance
+
+- use older `fs-extra-plus` due to `.d.ts` in generated source files
+
 [v0.10.3] | 2026-12-19
 ----------------------
 
