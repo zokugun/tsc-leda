@@ -53,7 +53,7 @@ export async function generateESMFiles(
 		return err(stringifyError(execResult.error));
 	}
 
-	const jsResult = await renameJS(outDir, '.mjs', compose(replacePaths(outDir, tsConfigFile, aliases, '.mjs'), replaceDTS('.d.mts')));
+	const jsResult = await renameJS(outDir, '.mjs', compose(replacePaths(outDir, tsConfigFile, aliases, '.mjs'), replaceDTS('.mjs', '.d.mts')));
 	if(jsResult.fails) {
 		return jsResult;
 	}
@@ -62,7 +62,7 @@ export async function generateESMFiles(
 		const dtsResult = await renameDTS(
 			outDir,
 			'.d.mts',
-			compose(replacePaths(outDir, tsConfigFile, aliases, '.mjs'), replaceMTS, replaceDTS('.d.mts')),
+			compose(replacePaths(outDir, tsConfigFile, aliases, '.mjs'), replaceMTS, replaceDTS('.d.mts', '.d.mts')),
 		);
 		if(dtsResult.fails) {
 			return dtsResult;

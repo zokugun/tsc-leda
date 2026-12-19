@@ -33,7 +33,7 @@
 /output/dist/cjs/index.cjs: |
   "use strict";
   Object.defineProperty(exports, "__esModule", { value: true });
-  require("./types.d.cts");
+  require("./types.cjs");
 /output/dist/cjs/index.d.cts: |
   import './types.d.cts';
 /output/dist/cjs/types.cjs: |
@@ -46,7 +46,7 @@
     }
   }
 /output/dist/esm/index.mjs: |
-  import './types.d.mts';
+  import './types.mjs';
 /output/dist/esm/index.d.mts: |
   import './types.d.mts';
 /output/dist/esm/types.mjs: |

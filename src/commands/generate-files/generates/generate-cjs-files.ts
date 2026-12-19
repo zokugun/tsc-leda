@@ -88,7 +88,7 @@ export async function generateCJSFiles(
 		return err(stringifyError(execResult.error));
 	}
 
-	const jsResult = await renameJS(outDir, '.cjs', compose(replacePaths(outDir, tsConfigFile, aliases, '.cjs'), replaceDTS('.d.cts')));
+	const jsResult = await renameJS(outDir, '.cjs', compose(replacePaths(outDir, tsConfigFile, aliases, '.cjs'), replaceDTS('.cjs', '.d.cts')));
 	if(jsResult.fails) {
 		return jsResult;
 	}
@@ -97,7 +97,7 @@ export async function generateCJSFiles(
 		const dtsResult = await renameDTS(
 			outDir,
 			'.d.cts',
-			compose(replacePaths(outDir, tsConfigFile, aliases, '.cjs'), replaceCTS, replaceDTS('.d.cts')),
+			compose(replacePaths(outDir, tsConfigFile, aliases, '.cjs'), replaceCTS, replaceDTS('.d.cts', '.d.cts')),
 		);
 
 		if(dtsResult.fails) {
