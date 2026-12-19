@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
+[Unreleased]
+------------
+
+### Maintenance
+
+- update to fixed `fs-extra-plus` dependency
+
 [v0.10.4] | 2026-12-19
 ----------------------
 
