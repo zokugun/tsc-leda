@@ -59,7 +59,7 @@ npx tsc-leda update-package
 Configuration
 -------------
 
-Create one of the supported config files at your repository root. Example `.tscledarc.yml`:
+Create one of the supported config files at your repository root: `.tscledarc.yml`, `.tscledarc.yaml`, `.tscledarc.json`, or `.tscledarc`. YAML and JSON are supported.
 
 ```yaml
 srcDir: src
@@ -72,18 +72,22 @@ format:
    - esm
 ```
 
-- `srcDir`: source directory (default `src`)
-- `outDir`: output directory (default `dist`)
-- `entry`: single entry (string) or a mapping of exports -> source files
-- `format`: `cjs`, `esm`, or both
+- `srcDir`: source directory (default `src`).
+- `outDir`: output directory (default `dist`).
+- `entry`: optional entry point for `update-package`. Set a single TypeScript file for the package root, or map export subpaths to TypeScript files (use `.` for the package root).
+- `format`: `cjs`, `esm`, or an array containing either or both. If omitted, ESM is selected when `package.json` has `"type": "module"`; otherwise CommonJS is selected.
+- `useFormatDir`: when enabled, writes each format to its own `cjs` or `esm` subdirectory under `outDir`. Defaults to `false`, but is automatically enabled when both formats are selected.
+- `bundle`: optional array of dependency package names to bundle into the generated output.
+- `tsModule`: optional TypeScript module-kind overrides. `cjs` defaults to `commonjs`; `esm` defaults to the module kind from `tsconfig.json`, or `node16` if it is not set. Supported values are `commonjs`, `es2015`, `es2020`, `es2022`, `esnext`, `node16`, `node18`, `node20`, and `nodenext`. `commonjs` is not supported for `tsModule.esm`.
 
-The CLI will look for `.tscledarc.yml`, `.tscledarc.yaml`, `.tscledarc.json` or `.tscledarc` in the current working directory.
+The CLI checks for `.tscledarc.yml`, `.tscledarc.yaml`, `.tscledarc.json`, then `.tscledarc` in the current working directory.
 
 Commands
 --------
 
-- `generate-files` — compile TypeScript and produce ESM/CJS outputs under the configured `outDir`.
-- `update-package` — update `package.json` `exports`, `module`, `main`, and `typesVersions` to reference compiled outputs.
+- `init`: create a starter configuration file in the current directory. Use `--json` (default), `--yaml` (creates `.tscledarc.yaml`), or `--yml` (creates `.tscledarc.yml`) to select the format.
+- `generate-files`: compile TypeScript and produce ESM/CJS outputs under the configured `outDir`.
+- `update-package`: update `package.json` `exports`, `module`, `main`, and `typesVersions` to reference compiled outputs.
 
 Run command help via `npx tsc-leda --help`.
 
