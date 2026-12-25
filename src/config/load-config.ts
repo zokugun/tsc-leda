@@ -1,5 +1,5 @@
 import type { AsyncDResult, DResult, YResult } from '@zokugun/xtry';
-import type { Config } from '#/types.js';
+import type { Config, Copy } from '#/types.js';
 import type { ModuleType } from '#utils/module.js';
 
 import fse from '@zokugun/fs-extra-plus/async';
@@ -45,24 +45,66 @@ async function normalizeConfig(data: unknown, root: string, source: string): Asy
 		return err(`Config file ${source} must export an object.`);
 	}
 
+	const outDir = isNonBlankString<string>(data.outDir) ? data.outDir : 'dist';
+	const sourceDir = isNonBlankString<string>(data.srcDir) ? data.srcDir : 'src';
+
 	let bundle: string[] | undefined;
-	const entries: Record<string, string> = {};
-	const outDir = isNonBlankString(data.outDir) ? data.outDir as string : 'dist';
-	const sourceDir = isNonBlankString(data.srcDir) ? data.srcDir as string : 'src';
 
 	if(isArray<string>(data.bundle, isNonBlankString)) {
 		bundle = data.bundle;
 	}
 
-	if(isRecord(data.entry)) {
-		for(const [key, value] of Object.entries(data.entry)) {
-			if(isNonBlankString(key) && isNonBlankString(value)) {
-				entries[key] = value as string;
+	let copies: Copy[] | undefined;
+
+	if(isArray(data.copy)) {
+		copies = [];
+
+		for(const copy of data.copy) {
+			if(isRecord(copy)) {
+				let from: string[];
+
+				if(isArray<string>(copy.from, isNonBlankString)) {
+					from = copy.from;
+				}
+				else if(isNonBlankString<string>(copy.from)) {
+					from = [copy.from];
+				}
+				else {
+					continue;
+				}
+
+				const flatten = isBoolean(copy.flatten) ? copy.flatten : false;
+				const to = isNonBlankString<string>(copy.to) ? copy.to : undefined;
+				const verbose = isBoolean(copy.verbose) ? copy.verbose : false;
+
+				copies.push({
+					flatten,
+					from,
+					to,
+					verbose,
+				});
+			}
+			else if(isNonBlankString<string>(copy)) {
+				copies.push({
+					from: [copy],
+					flatten: false,
+					verbose: false,
+				});
 			}
 		}
 	}
-	else if(isNonBlankString(data.entry)) {
-		entries['.'] = data.entry as string;
+
+	const entries: Record<string, string> = {};
+
+	if(isRecord(data.entry)) {
+		for(const [key, value] of Object.entries(data.entry)) {
+			if(isNonBlankString<string>(key) && isNonBlankString<string>(value)) {
+				entries[key] = value;
+			}
+		}
+	}
+	else if(isNonBlankString<string>(data.entry)) {
+		entries['.'] = data.entry;
 	}
 
 	const formats = { cjs: false, esm: false };
@@ -134,6 +176,7 @@ async function normalizeConfig(data: unknown, root: string, source: string): Asy
 
 	return ok({
 		bundle,
+		copies,
 		entries,
 		formats,
 		outDir,

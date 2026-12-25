@@ -1,6 +1,6 @@
 import type { BundleMap } from './bundle/types.js';
 
-import logger from '@zokugun/cli-utils/logger';
+import { logger, unwrapFatal } from '@zokugun/cli-utils';
 import fse from '@zokugun/fs-extra-plus/path';
 import { stringifyError } from '@zokugun/xtry';
 import process from 'node:process';
@@ -10,6 +10,7 @@ import { loadConfig } from '#/config/load-config.js';
 import { findTSConfigFile } from '#/utils/find-ts-config-file.js';
 import { findTSFiles } from '#/utils/find-ts-files.js';
 import { resolveBundleEntries } from './bundle/resolve-bundle-entries.js';
+import { copyFiles } from './copy/copy-files.js';
 import { copySoloDTS } from './dts/copy-solo-dts.js';
 import { generateCJSFiles } from './generates/generate-cjs-files.js';
 import { generateESMFiles } from './generates/generate-esm-files.js';
@@ -102,6 +103,14 @@ export async function generateFiles(): Promise<void> {
 
 			done();
 		}
+	}
+
+	if(config.copies) {
+		const done = logger.createStep('Copying files');
+
+		unwrapFatal(await copyFiles(root, config.copies, config));
+
+		done();
 	}
 
 	logger.finishTimer();

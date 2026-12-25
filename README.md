@@ -79,6 +79,11 @@ format:
 - `useFormatDir`: when enabled, writes each format to its own `cjs` or `esm` subdirectory under `outDir`. Defaults to `false`, but is automatically enabled when both formats are selected.
 - `bundle`: optional array of dependency package names to bundle into the generated output.
 - `tsModule`: optional TypeScript module-kind overrides. `cjs` defaults to `commonjs`; `esm` defaults to the module kind from `tsconfig.json`, or `node16` if it is not set. Supported values are `commonjs`, `es2015`, `es2020`, `es2022`, `esnext`, `node16`, `node18`, `node20`, and `nodenext`. `commonjs` is not supported for `tsModule.esm`.
+- `copy`: optional list of files or glob patterns to copy after generation. Each item can be a path/pattern string or an object with:
+  - `from`: required path/pattern, or an array of paths/patterns, relative to the project root.
+  - `to`: destination directory, relative to the project root (defaults to `outDir`).
+  - `flatten`: when `true`, copy files directly into the destination directory; otherwise preserve their directory structure (default `false`).
+  - `verbose`: when `true`, log each copy operation (default `false`).
 
 The CLI checks for `.tscledarc.yml`, `.tscledarc.yaml`, `.tscledarc.json`, then `.tscledarc` in the current working directory.
 

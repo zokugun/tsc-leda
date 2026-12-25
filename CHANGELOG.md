@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 ### Added
 
 - add `init` command
+- add `copy` option to copy static files and directories into the output directory
 
 [v0.10.5] | 2026-12-19
 ----------------------
@@ -60,7 +61,7 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 
 ### Added
 
-- add `bundle` option to copy the listed packages into the output directoy (only basic support for declaration-only lib)
+- add `bundle` option to copy the listed packages into the output directory (only basic support for declaration-only lib)
 
 [v0.9.5] | 2026-11-12
 ---------------------

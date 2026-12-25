@@ -3,6 +3,7 @@ import type { ModuleType } from './utils/module.js';
 
 export type Config = {
 	bundle?: string[];
+	copies?: Copy[];
 	entries: Record<string, string>;
 	formats: {
 		cjs: boolean;
@@ -15,6 +16,13 @@ export type Config = {
 		esm?: ModuleType;
 	};
 	useFormatDir: boolean;
+};
+
+export type Copy = {
+	flatten: boolean;
+	from: string[];
+	to?: string;
+	verbose: boolean;
 };
 
 export type Package = {
